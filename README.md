@@ -15,6 +15,7 @@ Rather than duplicating Java views and visual assets in every target inside [`ne
 | `bootanimation/` | 8 power-of-two OpenGL ES 1.0 boot animation textures (emblem, orbiting shimmer ring, NeoticaOS wordmark, 5-pill wave loader, Neotica Systems footer) | Android 1.6 – 4.x |
 | `icons/` | Custom NeoticaOS indigo launcher icons for **Browser** and **Settings** (`mdpi` 48×48 and `hdpi` 72×72) | Android 1.6 – 4.x |
 | `wallpaper/` | Default NeoticaOS monochrome shark wallpaper (`default_wallpaper.jpg`) and Launcher gallery variants | Android 1.6 – 4.x |
+| `fonts/` | Static, FreeType 2.3-compatible modern Unicode & monochrome Emoji 17.0 fallback TTFs (`NotoSansFallback-Regular.ttf`, `OpenMoji-Black.ttf`, `NotoSansSymbols-Regular.ttf`, `NotoSansSymbols2-Regular.ttf`) + SIL OFL 1.1 & CC BY-SA 4.0 licenses | Android 1.6 – 4.x (`vendor/neotica/fonts/` → `/system/fonts/`) |
 | `branding/` | Source NeoticaOS & Neotica Systems brand artwork used by asset generators | — |
 
 ---
@@ -34,9 +35,17 @@ To regenerate binary assets after editing `branding/` or icon vector math (requi
 python3 scripts/generate-ui-assets.py
 ```
 
+To regenerate the deduplicated static Unicode & Emoji fallback fonts (requires `fontTools`):
+
+```bash
+python3 scripts/prepare-unicode-fonts.py --aosp-donut-fonts /path/to/aosp-donut/frameworks/base/data/fonts
+```
+
 ---
 
 ## Design Constraints
 
 - **Java 1.5 source level:** All framework Java classes (`NeoticaUnlockSlider.java`, `NeoticaQuickToggles.java`) must compile under OpenJDK 6 with `-source 1.5 -target 1.5` (no `@Override` on interface implementations, no diamond `<>`, no lambdas).
 - **Startup-order safety:** `NeoticaQuickToggles` never queries `WIFI_SERVICE` or `AUDIO_SERVICE` in its constructor; initialization is deferred to `systemReady()`.
+- **Skia 16-bit glyph ID ceiling:** Android 1.6–2.3 Skia caps combined glyph counts across the base font and all fallback fonts at `65,535`. All fonts in `fonts/` are instantiated to static TrueType (`glyf`) outlines, decomposed to simple contours, and deduplicated against stock `DroidSans` + `DroidSansFallback` so total added glyphs stay well within Froyo's remaining headroom.
+

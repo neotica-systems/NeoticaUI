@@ -52,7 +52,14 @@ cp "$UI_ROOT"/quicktoggles/res/values/*.xml "$FW_RES/values/"
 # 4. Default framework wallpaper
 cp "$UI_ROOT/wallpaper/default_wallpaper.jpg" "$FW_RES/drawable/default_wallpaper.jpg"
 
-# 5. Density & Launcher-version-specific assets (icons + wallpaper gallery)
+# 5. Modern Unicode & monochrome Emoji 17.0 fallback fonts
+if [ -d "$UI_ROOT/fonts" ]; then
+    FONT_DST="$AOSP_DIR/vendor/neotica/fonts"
+    mkdir -p "$FONT_DST"
+    cp "$UI_ROOT"/fonts/*.ttf "$FONT_DST/"
+fi
+
+# 6. Density & Launcher-version-specific assets (icons + wallpaper gallery)
 case "$TARGET" in
     donut-1.6)
         mkdir -p "$AOSP_DIR/packages/apps/Browser/res/drawable" \
