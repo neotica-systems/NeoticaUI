@@ -262,7 +262,10 @@ def main() -> int:
     total_bytes += sz
     print(f"  NotoSansFallback-Regular.ttf : {sz // 1024:4d} KB | {g:5d} glyphs | {c:5d} codepoints")
 
-    om_keep = (load_cmap(openmoji_ttf) - covered) | {0xFE0F, 0x200D}
+    # Exclude BMP Private Use Area (U+E000..U+F8FF) from OpenMoji so OpenMoji extras
+    # never collide with Neotica's FH-LTR 2016 abugida script (U+E000..U+E041).
+    bmp_pua = set(range(0xE000, 0xF900))
+    om_keep = ((load_cmap(openmoji_ttf) - covered) - bmp_pua) | {0xFE0F, 0x200D}
     g, c, sz = subset_font(
         openmoji_ttf,
         os.path.join(args.out_dir, "OpenMoji-Black.ttf"),
