@@ -18,6 +18,7 @@ package com.android.server.status;
 
 import com.android.internal.R;
 
+import android.app.ActivityManagerNative;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
@@ -248,6 +249,12 @@ class NeoticaQuickToggles {
 
     private void launchSettings(String action) {
         try {
+            // Allow immediate activity launch even right after pressing Home
+            // (matches StatusBarService.Launcher.onClick).
+            ActivityManagerNative.getDefault().resumeAppSwitches();
+        } catch (Throwable ignored) {
+        }
+        try {
             Intent intent = new Intent(action);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             mContext.startActivity(intent);
@@ -256,7 +263,10 @@ class NeoticaQuickToggles {
         } catch (Throwable t) {
             Log.w(TAG, "Error launching settings action: " + action, t);
         }
-        mService.performCollapse();
+        // Use deactivate() -> animateCollapse() rather than calling performCollapse()
+        // directly: on Froyo 2.2+, mExpandedDialog is never hidden and relies on
+        // animateCollapse() / updateExpandedViewPos(0) to move the shade off-screen.
+        mService.deactivate();
     }
 
     // ------------------------------------------------------------------ Wi-Fi
