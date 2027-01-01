@@ -15,7 +15,7 @@ Rather than duplicating Java views and visual assets in every target inside [`ne
 | `bootanimation/` | 8 power-of-two OpenGL ES 1.0 boot animation textures (emblem, orbiting shimmer ring, NeoticaOS wordmark, 5-pill wave loader, Neotica Systems footer) | Android 1.6 – 4.x |
 | `icons/` | Custom NeoticaOS indigo launcher icons for **Browser** and **Settings** (`mdpi` 48×48 and `hdpi` 72×72) | Android 1.6 – 4.x |
 | `wallpaper/` | Default NeoticaOS monochrome shark wallpaper (`default_wallpaper.jpg`) and Launcher gallery variants | Android 1.6 – 4.x |
-| `fonts/` | Static, FreeType 2.3-compatible modern Unicode, monochrome Emoji 17.0, and **FH-LTR 2016** fallback TTFs (`NotoSansFallback-Regular.ttf`, `OpenMoji-Black.ttf`, `NotoSansSymbols-Regular.ttf`, `NotoSansSymbols2-Regular.ttf`, `FHLTR-Regular.ttf` from [`neotica-systems/fh-ltr`](https://github.com/neotica-systems/fh-ltr)) + SIL OFL 1.1 & CC BY-SA 4.0 licenses | Android 1.6 – 4.x (`vendor/neotica/fonts/` → `/system/fonts/`) |
+| `fonts/` | Static, FreeType 2.3-compatible modern Unicode, monochrome Emoji 17.0, and **FH-LTR 2016** fallback TTFs (`NotoSansFallback-Regular.ttf`, `OpenMoji-Black.ttf`, `NotoSansSymbols-Regular.ttf`, `NotoSansSymbols2-Regular.ttf`, `FHLTR-Regular.ttf` — FH-LTR 2016 **v0.2.0**, 34 glyphs including full-size word-initial vowels — from [`neotica-systems/fh-ltr`](https://github.com/neotica-systems/fh-ltr)) + SIL OFL 1.1 & CC BY-SA 4.0 licenses | Android 1.6 – 4.x (`vendor/neotica/fonts/` → `/system/fonts/`) |
 | `branding/` | Source NeoticaOS & Neotica Systems brand artwork used by asset generators | — |
 
 ---
