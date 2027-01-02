@@ -12,6 +12,7 @@ Rather than duplicating Java views and visual assets in every target inside [`ne
 | --- | --- | --- |
 | `lockscreen/` | `NeoticaUnlockSlider.java` (touch slide-to-unlock pill with emblem thumb & snap-back), indigo scrim/pill/hairline drawables, wordmark & emblem, strings | Android 1.6 – 4.x (`android.policy_phone`, Java 1.5) |
 | `quicktoggles/` | `NeoticaQuickToggles.java` (Wi-Fi, Sound, Brightness, Rotation + header Settings gear; uses `IPowerManager.setBacklightBrightness` on 2.2+ with `IHardwareService.setBacklights` fallback on 1.6), selectors, 7 monochrome icons, strings | Android 1.6 – 2.3 (`services.jar`, Java 1.5) |
+| `emoji/` | `NeoticaEmojiStyleObserver.java` (live `Settings.System["neotica_emoji_style"]` → `persist.neotica.emoji_style` + `EMOJI_STYLE_CHANGED` broadcast) and Settings UI strings (`neotica_emoji_strings.xml`) | Android 1.6 – 2.3 (`services.jar` + `Settings`, Java 1.5) |
 | `bootanimation/` | 8 power-of-two OpenGL ES 1.0 boot animation textures (emblem, orbiting shimmer ring, NeoticaOS wordmark, 5-pill wave loader, Neotica Systems footer) | Android 1.6 – 4.x |
 | `icons/` | Custom NeoticaOS indigo launcher icons for **Browser** and **Settings** (`mdpi` 48×48 and `hdpi` 72×72) | Android 1.6 – 4.x |
 | `wallpaper/` | Default NeoticaOS monochrome shark wallpaper (`default_wallpaper.jpg`) and Launcher gallery variants | Android 1.6 – 4.x |

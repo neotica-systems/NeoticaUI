@@ -59,6 +59,18 @@ if [ -d "$UI_ROOT/fonts" ]; then
     cp "$UI_ROOT"/fonts/*.ttf "$FONT_DST/"
 fi
 
+# 5b. Shared Color/Monochrome Emoji live-switcher observer & Settings strings
+if [ -d "$UI_ROOT/emoji" ]; then
+    if [ -d "$STATUS_DST" ] && [ -f "$UI_ROOT/emoji/java/com/android/server/status/NeoticaEmojiStyleObserver.java" ]; then
+        cp "$UI_ROOT/emoji/java/com/android/server/status/NeoticaEmojiStyleObserver.java" \
+           "$STATUS_DST/NeoticaEmojiStyleObserver.java"
+    fi
+    if [ -d "$AOSP_DIR/packages/apps/Settings/res/values" ] && [ -f "$UI_ROOT/emoji/res/values/neotica_emoji_strings.xml" ]; then
+        cp "$UI_ROOT/emoji/res/values/neotica_emoji_strings.xml" \
+           "$AOSP_DIR/packages/apps/Settings/res/values/neotica_emoji_strings.xml"
+    fi
+fi
+
 # 6. Density & Launcher-version-specific assets (icons + wallpaper gallery)
 case "$TARGET" in
     donut-1.6)
